@@ -196,3 +196,6 @@ The host now keeps the files another writer changes (an agent's writes), not onl
   document, never over another file) and its relative path; `FileNaming.availableName` takes a separator. Five mutants; one survived at first (an image under the document's folder with no project) and has a test now.
 - 28 Dec 2026 (later) — `DocumentImages.folder(for:)`: a new image goes to the `img` or `images` folder beside the document
   when there is one, else beside the document as before. Four mutants, all caught.
+- 29 Dec 2026 — `IgnoreRulesCache`: a load that began before an `invalidate` is not kept. A set past its ten seconds is read again in the
+  background, and one that had begun before a `.gitignore` edit landed after it and put the old rules back for ten seconds more (seen in
+  the app's gate on a loaded Mac). `IgnoreRulesCacheRaceTests`, both loads; four mutants, all caught (one after a test was added).
