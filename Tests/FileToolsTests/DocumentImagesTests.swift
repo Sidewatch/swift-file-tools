@@ -102,6 +102,24 @@ final class DocumentImagesTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: project.appendingPathComponent("docs/image.png")), Data([0]))
     }
 
+    /// A document that keeps its pictures in `img` or `images` gets the new ones there.
+    func testANewImageGoesToTheDocumentsImageFolder() throws {
+        let docs = project.appendingPathComponent("docs")
+        try Data().write(to: docs.appendingPathComponent("img"))
+        XCTAssertEqual(DocumentImages.folder(for: document).lastPathComponent, "docs", "a file named img is no folder")
+        try FileManager.default.removeItem(at: docs.appendingPathComponent("img"))
+        for name in ["images", "img"] {
+            try FileManager.default.createDirectory(at: docs.appendingPathComponent(name), withIntermediateDirectories: true)
+            let pasted = try DocumentImages.save(Data([1]), named: "image", pathExtension: "png", for: document)
+            XCTAssertEqual(DocumentImages.path(to: pasted, from: document), "\(name)/image.png")
+            let shot = try image(outside.appendingPathComponent("shot.png"))
+            let placed = try DocumentImages.place(shot, for: document, project: project)
+            XCTAssertEqual(DocumentImages.path(to: placed, from: document), "\(name)/shot.png")
+            XCTAssertEqual(try DocumentImages.place(shot, for: document, project: project), placed, "the same image is one copy")
+        }
+        XCTAssertEqual(inDocs, ["guide.md", "images", "img"], "nothing beside the document")
+    }
+
     func testAFolderThatCannotBeWrittenThrows() throws {
         let gone = root.appendingPathComponent("gone/note.md")
         XCTAssertThrowsError(try DocumentImages.save(Data([1]), named: "image", pathExtension: "png", for: gone))

@@ -194,3 +194,5 @@ The host now keeps the files another writer changes (an agent's writes), not onl
 - 17 Nov 2026 — `EventPaths.skippedFolders`: the skipped folders a batch's dropped events lie in (never a version-control folder), so a host can ask git about a checkout that tracks files under `vendor` or `build`. Two tests; mutants caught: git's folder reported, a path outside the root, the whole path instead of the folder.
 - 28 Dec 2026 — `DocumentImages`: where an image added to a document goes (linked inside the project, else copied beside the
   document, never over another file) and its relative path; `FileNaming.availableName` takes a separator. Five mutants; one survived at first (an image under the document's folder with no project) and has a test now.
+- 28 Dec 2026 (later) — `DocumentImages.folder(for:)`: a new image goes to the `img` or `images` folder beside the document
+  when there is one, else beside the document as before. Four mutants, all caught.
