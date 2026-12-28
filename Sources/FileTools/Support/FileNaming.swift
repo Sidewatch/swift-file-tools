@@ -15,8 +15,11 @@ public enum FileNaming {
     /// `base` (plus `.pathExtension` when given), or the first `base N` (N ≥ 2) that names
     /// nothing in `directory` yet — the suffix goes before the extension, as Finder places it.
     ///
-    /// Taken means anything at the path: a file, a folder or a link, even a dangling one.
-    public static func availableName(_ base: String, pathExtension: String = "", in directory: URL) -> String {
+    /// Taken means anything at the path: a file, a folder or a link, even a dangling one. `separator`
+    /// goes before the number; Finder's is a space.
+    public static func availableName(
+        _ base: String, pathExtension: String = "", in directory: URL, separator: String = " "
+    ) -> String {
         func name(_ stem: String) -> String { pathExtension.isEmpty ? stem : "\(stem).\(pathExtension)" }
         func taken(_ candidate: String) -> Bool {
             let path = directory.appendingPathComponent(candidate).path
@@ -27,7 +30,7 @@ public enum FileNaming {
         var candidate = name(base)
         var n = 2
         while taken(candidate) {
-            candidate = name("\(base) \(n)")
+            candidate = name("\(base)\(separator)\(n)")
             n += 1
         }
         return candidate
